@@ -201,3 +201,13 @@ def test_policy_escalates_existing_active_alert_instead_of_creating_new():
     assert result is existing
     assert existing.assessment_id == new_assessment
     assert existing.priority is AlertPriority.CRITICAL
+
+
+def test_snapshot_rejects_mixed_currencies():
+    with pytest.raises(DomainError, match="samme valuta"):
+        SnapshotFigures(
+            Money.dkk(400_000),
+            Money(Decimal(50_000), "EUR"),
+            Decimal(40),
+            Decimal(500),
+        )
